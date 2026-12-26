@@ -1,0 +1,117 @@
+
+=== host facts ===
+drwxrwxrwt    2 root     root            40 Dec 26 19:43 /tmp
+tmpfs on /tmp type tmpfs (ro,nosuid,nodev,noexec,relatime)
+uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(disk),10(wheel),11(floppy),20(dialout),26(tape),27(video)
+
+=== variant: termux (tree=src, id=labtermuxmate, mode=termux) ===
+exit=0
+--- spawn output (tail) ---
+spawned labtermuxmate harness=claude kind=secondmate mode=secondmate yolo=off window=firstmate:fm-labtermuxmate worktree=/work/mate-termux
+--- per-task paths found ---
+/work/tmp/fm-labtermuxmate
+/work/tmp/fm-labtermuxmate+8ea8bf8557e815cbe18ab26d2b2275b7f8eb7c32b67fe679bd495a84ee8acb2f
+--- permissions of the per-task root and its parent ---
+drwx------ root /work/tmp/fm-labtermuxmate
+--- task record ---
+harness=claude
+tasktmp=/work/tmp/fm-labtermuxmate
+home=/work/mate-termux
+--- staged launch files ---
+/work/tmp/fm-labtermuxmate+8ea8bf8557e815cbe18ab26d2b2275b7f8eb7c32b67fe679bd495a84ee8acb2f/launch.s1798314218.50.1544.sh
+--- tmux pane (tail) ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== variant: scrubbed (tree=src, id=labscrubbedmate, mode=scrubbed) ===
+exit=0
+--- spawn output (tail) ---
+spawned labscrubbedmate harness=claude kind=secondmate mode=secondmate yolo=off window=firstmate:fm-labscrubbedmate worktree=/work/mate-scrubbed
+--- per-task paths found ---
+/work/home/.cache/firstmate/tmp/fm-labscrubbedmate
+/work/home/.cache/firstmate/tmp/fm-labscrubbedmate+a23311220ec65e2326a472e724949cad734c0a9b4b001e79cf9bf2d2e4b6a2e6
+--- permissions of the per-task root and its parent ---
+drwx------ root /work/home/.cache/firstmate/tmp/fm-labscrubbedmate
+--- task record ---
+harness=claude
+tasktmp=/work/home/.cache/firstmate/tmp/fm-labscrubbedmate
+home=/work/mate-scrubbed
+--- staged launch files ---
+/work/home/.cache/firstmate/tmp/fm-labscrubbedmate+a23311220ec65e2326a472e724949cad734c0a9b4b001e79cf9bf2d2e4b6a2e6/launch.s1798314222.881.19360.sh
+--- tmux pane (tail) ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== variant: shared (tree=src, id=labsharedmate, mode=shared) ===
+exit=0
+--- spawn output (tail) ---
+spawned labsharedmate harness=claude kind=secondmate mode=secondmate yolo=off window=firstmate:fm-labsharedmate worktree=/work/mate-shared
+--- per-task paths found ---
+/work/home/.cache/firstmate/tmp/fm-labsharedmate
+/work/home/.cache/firstmate/tmp/fm-labsharedmate+79fa6adc4b1e3e536afee375ade3d57a20e2d2639c89a6661643f8368f155f57
+--- permissions of the per-task root and its parent ---
+drwx------ root /work/home/.cache/firstmate/tmp/fm-labsharedmate
+--- task record ---
+harness=claude
+tasktmp=/work/home/.cache/firstmate/tmp/fm-labsharedmate
+home=/work/mate-shared
+--- staged launch files ---
+/work/home/.cache/firstmate/tmp/fm-labsharedmate+79fa6adc4b1e3e536afee375ade3d57a20e2d2639c89a6661643f8368f155f57/launch.s1798314226.1645.31518.sh
+--- tmux pane (tail) ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== variant: prefix (tree=base, id=labprefixmate, mode=termux) ===
+exit=1
+--- spawn output (tail) ---
+error: task temp root /tmp/fm-labprefixmate already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+--- per-task paths found ---
+--- permissions of the per-task root and its parent ---
+--- task record ---
+(no task record)
+--- staged launch files ---
+--- tmux pane (tail) ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== done ===

@@ -1,0 +1,52 @@
+
+=== host facts ===
+drwxrwxrwt    2 root     root            40 Dec 26 19:44 /tmp
+tmpfs on /tmp type tmpfs (ro,nosuid,nodev,noexec,relatime)
+uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(disk),10(wheel),11(floppy),20(dialout),26(tape),27(video)
+
+=== variant: termux (tree=src, id=labtermuxmate, mode=termux) ===
+exit=0
+--- spawn output (tail) ---
+spawned labtermuxmate harness=claude kind=secondmate mode=secondmate yolo=off window=firstmate:fm-labtermuxmate worktree=/work/mate-termux
+--- per-task paths found ---
+/work/tmp/fm-labtermuxmate
+/work/tmp/fm-labtermuxmate+8ea8bf8557e815cbe18ab26d2b2275b7f8eb7c32b67fe679bd495a84ee8acb2f
+--- permissions of the per-task root and its parent ---
+drwx------ root /work/tmp/fm-labtermuxmate
+--- task record ---
+harness=claude
+tasktmp=/work/tmp/fm-labtermuxmate
+home=/work/mate-termux
+--- staged launch files ---
+/work/tmp/fm-labtermuxmate+8ea8bf8557e815cbe18ab26d2b2275b7f8eb7c32b67fe679bd495a84ee8acb2f/launch.s1798314270.50.8389.sh
+--- tmux pane (tail) ---
+
+
+
+
+
+
+
+
+
+
+
+
+--- staged launch file (head) ---
+export COMPACT_ADVISER_DISABLE=1; export FM_TASK_INBOX='/work/lab-termux/state/labtermuxmate.inbox'; '/work/src/bin/fm-osc7501.sh' arm --task 'labtermuxmate' --harness 'claude' --backend 'tmux' --kind 'secondmate' --state '/work/lab-termux/state' --config '/work/mate-termux/config' --target 'firstmate:fm-labtermuxmate' --agent-bin 'claude' >/dev/null || true
+'/work/src/bin/fm-git-strip-ai-trailers.sh' env-file '/work/lab-termux/state/labtermuxmate.git-hooks' '/work/tmp/fm-labtermuxmate+8ea8bf8557e815cbe18ab26d2b2275b7f8eb7c32b67fe679bd495a84ee8acb2f/git-config.s1798314270.50.8389.sh' && . '/work/tmp/fm-labtermuxmate+8ea8bf8557e815cbe18ab26d2b2275b7f8eb7c32b67fe679bd495a84ee8acb2f/git-config.s1798314270.50.8389.sh' || return 1 2>/dev/null || exit 1; FM_ROOT_OVERRIDE= FM_STATE_OVERRIDE= FM_DATA_OVERRIDE= FM_PROJECTS_OVERRIDE= FM_CONFIG_OVERRIDE= FM_PUBLIC_FOLLOWUP_PRIMARY_HOME='/work/lab-termux' FM_HOME='/work/mate-termux' FM_TRACE_CONTEXT=off FM_SUPERVISION_MODEL=autoarm env -u CURSOR_AGENT -u CURSOR_INVOKED_AS -u GEMINI_CLI CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false CLAUDE_CODE_SEND_FEEDBACK=0 claude --dangerously-skip-permissions --add-dir '/work/lab-termux/state/labtermuxmate.inbox' --settings '/work/lab-termux/state/labtermuxmate.claude-settings.json' ': Firstmate operational input waiting: read '\''/work/mate-termux/state/operational-inbox/1798314271-dbbcba117f62bc16.msg'\'' and handle its contents as Firstmate operational input.'
+'/work/src/bin/fm-osc7501.sh' disarm --state '/work/lab-termux/state' >/dev/null 2>/dev/null || true
+--- teardown ---
+teardown exit=0
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision according to the session-start block for this harness; do not use shell &.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown labtermuxmate complete (window firstmate:fm-labtermuxmate, worktree /work/mate-termux)
+--- per-task paths after teardown ---
+(empty above means the temp root and the staged launch directory are gone)
+
+=== done ===
