@@ -1,0 +1,96 @@
+
+######## SECTION 1: pre-fix code (base commit ed7ea46), host temp dir present, no /tmp
+error: task temp root /tmp/fm-phone-mate already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+spawn exit=1
+pre-fix created paths:
+ls: cannot access '/root/tmp/fm-*': No such file or directory
+(none)
+
+######## SECTION 2: pre-fix code, scrubbed transport env (env -i, no TMPDIR)
+mktemp: failed to create directory via template '/tmp/fm-secondmate-registry.XXXXXX': No such file or directory
+error: could not create secondmate registry validation state
+spawn exit=1
+
+######## SECTION 3: post-fix code, host temp dir present (TMPDIR), no /tmp
+spawned phone-mate harness=codex kind=secondmate mode=secondmate yolo=off window=firstmate:fm-phone-mate worktree=/lab/mate
+spawn exit=0
+created paths under the host temp dir:
+drwx------ 3 root root 4096 Dec 26 08:04 /root/tmp/fm-phone-mate
+drwx------ 2 root root 4096 Dec 26 08:04 /root/tmp/fm-phone-mate+bd9ee80acaffdb984a7716992f53d3b0dda38488074000d35a79a81fa9771eee
+recorded task record:
+window=firstmate:fm-phone-mate
+harness=codex
+tasktmp=/root/tmp/fm-phone-mate
+pane scrollback:
+root@534fc8553702:/lab/mate# export GOTMPDIR=/root/tmp/fm-phone-mate/gotmp
+root@534fc8553702:/lab/mate# export COMPACT_ADVISER_DISABLE=1
+root@534fc8553702:/lab/mate# export FM_HOME='/lab/mate'
+root@534fc8553702:/lab/mate# . '/root/tmp/fm-phone-mate+bd9ee80acaffdb984a7716992f53d3b0dda38488074000d35a79a81fa9771eee/launch.s1798272257.9210.19949.sh'
+
+
+
+
+teardown:
+●  repair missing watcher supervision according to the session-start block for this harness; do not use shell &.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+teardown phone-mate complete (window firstmate:fm-phone-mate, worktree /lab/mate)
+after teardown:
+ls: cannot access '/root/tmp/fm-*': No such file or directory
+(task temp root and staged launch dir removed)
+
+######## SECTION 4: post-fix code, scrubbed transport env (env -i, no TMPDIR)
+spawned phone-mate harness=codex kind=secondmate mode=secondmate yolo=off window=firstmate:fm-phone-mate worktree=/lab/mate
+spawn exit=0
+created paths under the per-user base:
+drwx------ 3 root root 4096 Dec 26 08:04 /root/.cache/firstmate/tmp/fm-phone-mate
+drwx------ 2 root root 4096 Dec 26 08:04 /root/.cache/firstmate/tmp/fm-phone-mate+bd9ee80acaffdb984a7716992f53d3b0dda38488074000d35a79a81fa9771eee
+recorded task record:
+window=firstmate:fm-phone-mate
+harness=codex
+tasktmp=/root/.cache/firstmate/tmp/fm-phone-mate
+pane scrollback:
+root@534fc8553702:/lab/mate# export GOTMPDIR=/root/.cache/firstmate/tmp/fm-phone-mate/gotmp
+root@534fc8553702:/lab/mate# export COMPACT_ADVISER_DISABLE=1
+root@534fc8553702:/lab/mate# export FM_HOME='/lab/mate'
+root@534fc8553702:/lab/mate# . '/root/.cache/firstmate/tmp/fm-phone-mate+bd9ee80acaffdb984a7716992f53d3b0dda38488074000d35a79a81fa9771eee/launch.s1798272259.11111.11960.sh'
+
+
+
+
+teardown:
+●  repair missing watcher supervision according to the session-start block for this harness; do not use shell &.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+teardown phone-mate complete (window firstmate:fm-phone-mate, worktree /lab/mate)
+after teardown:
+ls: cannot access '/root/.cache/firstmate/tmp/fm-*': No such file or directory
+(task temp root and staged launch dir removed)
+
+######## SECTION 5: adversarial - a pre-existing, group-writable task temp root
+error: task temp root /root/tmp/fm-phone-mate already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+spawn exit=1
+
+######## SECTION 6: adversarial - the task temp root cannot be created (path absent)
+error: could not create the task temp root /proc/self/task/fm-phone-mate; refusing to stage the launch command there; check the parent directory's permissions and the free space on its filesystem, then retry
+spawn exit=1
+is the refused path present?
+ls: cannot access '/proc/self/task/fm-phone-mate': No such file or directory
+(absent)
+
+######## SECTION 7: adversarial - the host temp dir path contains a space
+spawned phone-mate harness=codex kind=secondmate mode=secondmate yolo=off window=firstmate:fm-phone-mate worktree=/lab/mate
+spawn exit=0
+created paths:
+drwx------ 3 root root 4096 Dec 26 08:01 /root/tmp/with space/fm-phone-mate
+drwx------ 2 root root 4096 Dec 26 08:04 /root/tmp/with space/fm-phone-mate+bd9ee80acaffdb984a7716992f53d3b0dda38488074000d35a79a81fa9771eee
+pane scrollback:
+export line: root@534fc8553702:/lab/mate# export GOTMPDIR='/root/tmp/with space/fm-phone-mate/gotmp'
+bash: line 1: root@534fc8553702:/lab/mate#: No such file or directory
+export evaluates to: 
+
+######## DONE
+
+######## SECTION 7b: adversarial - host temp dir path contains a space (export evaluation)
+spawned phone-mate harness=codex kind=secondmate mode=secondmate yolo=off window=firstmate:fm-phone-mate worktree=/lab/mate
+spawn exit=0
+export line: export GOTMPDIR='/root/tmp/with space/fm-phone-mate/gotmp'
+export evaluates to: /root/tmp/with space/fm-phone-mate/gotmp
