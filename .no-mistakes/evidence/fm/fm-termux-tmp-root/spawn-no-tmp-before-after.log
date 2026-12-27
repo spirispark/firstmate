@@ -1,0 +1,103 @@
+Disposable Linux aarch64 container, /tmp removed, TMPDIR=/data/data/com.termux/files/usr/tmp, real tmux. The agent CLI is a shell stand-in (raw launch command).
+
+===== BEFORE (base ed7ea46a)
+$ fm-spawn.sh mate-ev-before <home> --harness '~/agent.sh --raw' --backend tmux --secondmate   (code=base env=termux)
+error: task temp root /tmp/fm-mate-ev-before already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+spawn exit=1
+--- meta
+--- pane
+$ 
+--- temp paths
+--- /tmp: ls: cannot access '/tmp': No such file or directory
+
+===== AFTER (target 54126755)
+$ fm-spawn.sh mate-ev-after <home> --harness '~/agent.sh --raw' --backend tmux --secondmate   (code=target env=termux)
+spawned mate-ev-after harness=agent.sh kind=secondmate mode=secondmate yolo=off window=firstmate:fm-mate-ev-after worktree=~/labs/ev-after-mate
+spawn exit=0
+--- meta
+window=firstmate:fm-mate-ev-after
+harness=agent.sh
+kind=secondmate
+tasktmp=/data/data/com.termux/files/usr/tmp/fm-mate-ev-after
+--- pane
+$ export GOTMPDIR=/data/data/com.termux/files/usr/tmp/fm-mate-ev-after/gotmp
+$ export COMPACT_ADVISER_DISABLE=1
+$ export FM_HOME='~/labs/ev-after-mate'
+$ . '/data/data/com.termux/files/usr/tmp/fm-mate-ev-after+efe381c238edbbe46d0c8f147bc58c1fdf5be8357ef94489d75594fb94f0a8d7/launch.s1798369493.306191.31993.sh'
+AGENT-STARTED GOTMPDIR=/data/data/com.termux/files/usr/tmp/fm-mate-ev-after/gotmp cwd=~/labs/ev-after-mate script_ok=1
+--- temp paths
+drwx------ 3 phone phone 4096 Dec 27 11:04 /data/data/com.termux/files/usr/tmp/fm-mate-ev-after
+drwx------ 2 phone phone 4096 Dec 27 11:04 /data/data/com.termux/files/usr/tmp/fm-mate-ev-after+efe381c238edbbe46d0c8f147bc58c1fdf5be8357ef94489d75594fb94f0a8d7
+-rw------- 1 phone phone  135 Dec 27 11:04 /data/data/com.termux/files/usr/tmp/fm-mate-ev-after+efe381c238edbbe46d0c8f147bc58c1fdf5be8357ef94489d75594fb94f0a8d7/git-config.s1798369493.306191.31993.sh
+-rw------- 1 phone phone 1246 Dec 27 11:04 /data/data/com.termux/files/usr/tmp/fm-mate-ev-after+efe381c238edbbe46d0c8f147bc58c1fdf5be8357ef94489d75594fb94f0a8d7/launch.s1798369493.306191.31993.sh
+drwxr-xr-x 2 phone phone 4096 Dec 27 11:04 /data/data/com.termux/files/usr/tmp/fm-mate-ev-after/gotmp
+--- /tmp: ls: cannot access '/tmp': No such file or directory
+$ fm-teardown.sh mate-ev-after --force (env=termux)
+teardown mate-ev-after complete (window firstmate:fm-mate-ev-after, worktree ~/labs/ev-after-mate)
+teardown exit=0
+--- remaining temp paths
+ls: cannot access '/data/data/com.termux/files/usr/tmp/fm-mate-ev-after*': No such file or directory
+ls: cannot access '~/.cache/firstmate/tmp/fm-mate-ev-after*': No such file or directory
+
+===== AFTER, scrubbed environment (env -i, HOME only)
+$ fm-spawn.sh mate-ev-scrub <home> --harness '~/agent.sh --raw' --backend tmux --secondmate   (code=target env=scrubbed)
+fm-config-inherit: error: cannot resolve the primary role firstmate-role at ~/labs/ev-scrub/config/firstmate-role
+warning: secondmate mate-ev-scrub inheritance failed for ~/labs/ev-scrub-mate
+spawned mate-ev-scrub harness=agent.sh kind=secondmate mode=secondmate yolo=off window=firstmate:fm-mate-ev-scrub worktree=~/labs/ev-scrub-mate
+spawn exit=0
+--- meta
+window=firstmate:fm-mate-ev-scrub
+harness=agent.sh
+kind=secondmate
+tasktmp=~/.cache/firstmate/tmp/fm-mate-ev-scrub
+--- pane
+$ export GOTMPDIR=~/.cache/firstmate/tmp/fm-mate-ev-scrub/gotmp
+$ export COMPACT_ADVISER_DISABLE=1
+$ export FM_HOME='~/labs/ev-scrub-mate'
+$ . '~/.cache/firstmate/tmp/fm-mate-ev-scrub+aa71e8a11e6d92c1de17223b46de9511aacb96bbef70042561619422fff48e8c/launch.s1798369500.308628.7481.sh'
+AGENT-STARTED GOTMPDIR=~/.cache/firstmate/tmp/fm-mate-ev-scrub/gotmp cwd=~/labs/ev-scrub-mate script_ok=1
+--- temp paths
+drwx------ 4 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp
+drwx------ 3 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp/fm-mate-ev-scrub
+drwx------ 2 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp/fm-mate-ev-scrub+aa71e8a11e6d92c1de17223b46de9511aacb96bbef70042561619422fff48e8c
+--- /tmp: ls: cannot access '/tmp': No such file or directory
+
+===== AFTER, TMPDIR is a 0777 non-sticky shared directory
+$ fm-spawn.sh mate-ev-shared <home> --harness '~/agent.sh --raw' --backend tmux --secondmate   (code=target env=termux)
+spawned mate-ev-shared harness=agent.sh kind=secondmate mode=secondmate yolo=off window=firstmate:fm-mate-ev-shared worktree=~/labs/ev-shared-mate
+spawn exit=0
+--- meta
+window=firstmate:fm-mate-ev-shared
+harness=agent.sh
+kind=secondmate
+tasktmp=~/.cache/firstmate/tmp/fm-mate-ev-shared
+--- pane
+$ export GOTMPDIR=~/.cache/firstmate/tmp/fm-mate-ev-shared/gotmp
+$ export COMPACT_ADVISER_DISABLE=1
+$ export FM_HOME='~/labs/ev-shared-mate'
+$ . '~/.cache/firstmate/tmp/fm-mate-ev-shared+299aa5c5ef1f5fbbfab18377585216965cc2f8ea4e0eb4eaa871922da9bea367/launch.s1798369505.309600.21508.sh'
+AGENT-STARTED GOTMPDIR=~/.cache/firstmate/tmp/fm-mate-ev-shared/gotmp cwd=~/labs/ev-shared-mate script_ok=1
+--- temp paths
+drwx------ 6 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp
+drwx------ 3 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp/fm-mate-ev-scrub
+drwx------ 2 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp/fm-mate-ev-scrub+aa71e8a11e6d92c1de17223b46de9511aacb96bbef70042561619422fff48e8c
+drwx------ 3 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp/fm-mate-ev-shared
+drwx------ 2 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp/fm-mate-ev-shared+299aa5c5ef1f5fbbfab18377585216965cc2f8ea4e0eb4eaa871922da9bea367
+--- /tmp: ls: cannot access '/tmp': No such file or directory
+entries left in the shared directory:        0
+
+===== AFTER, a world-writable directory is planted at the task temp root
+$ fm-spawn.sh mate-ev-planted <home> --harness '~/agent.sh --raw' --backend tmux --secondmate   (code=target env=termux)
+error: task temp root /data/data/com.termux/files/usr/tmp/fm-mate-ev-planted already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+spawn exit=1
+--- meta
+--- pane
+$ 
+--- temp paths
+drwxrwxrwx 2 phone phone 4096 Dec 27 11:05 /data/data/com.termux/files/usr/tmp/fm-mate-ev-planted
+drwx------ 6 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp
+drwx------ 3 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp/fm-mate-ev-scrub
+drwx------ 2 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp/fm-mate-ev-scrub+aa71e8a11e6d92c1de17223b46de9511aacb96bbef70042561619422fff48e8c
+drwx------ 3 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp/fm-mate-ev-shared
+drwx------ 2 phone phone 4096 Dec 27 11:05 ~/.cache/firstmate/tmp/fm-mate-ev-shared+299aa5c5ef1f5fbbfab18377585216965cc2f8ea4e0eb4eaa871922da9bea367
+--- /tmp: ls: cannot access '/tmp': No such file or directory

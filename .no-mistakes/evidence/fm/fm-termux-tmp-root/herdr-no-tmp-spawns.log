@@ -1,0 +1,71 @@
+--- /tmp: ls: cannot access '/tmp': No such file or directory
+prepare exit=0
+fm-herdr-lab: tripwire already exists for 'fm-lab-phone'; refusing ambiguous ownership
+provision exit=1
+##### secondmate on herdr
+spawned mate-h harness=agent.sh kind=secondmate mode=secondmate yolo=off window=fm-lab-phone:w1:p2 worktree=~/labs/herdr-mate
+spawn exit=0
+##### scout worker on herdr (takes the presentation lock)
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision according to the session-start block for this harness; do not use shell &.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+warning: herdr presentation parent is absent or ambiguous; using the ordinary flat layout without projection
+🌳 Setting up worktree...
+🌳 Leased worktree at ~/.treehouse/demo-a42239/1/demo. Run 'treehouse return ~/.treehouse/demo-a42239/1/demo' to release it.
+spawned scout-h harness=agent.sh kind=scout window=fm-lab-phone:w2:p2 worktree=~/.treehouse/demo-a42239/1/demo
+spawn exit=0
+--- mate-h meta
+window=fm-lab-phone:w1:p2
+worktree=~/labs/herdr-mate
+kind=secondmate
+tasktmp=/data/data/com.termux/files/usr/tmp/fm-mate-h
+herdr_session=fm-lab-phone
+herdr_workspace_id=w1
+herdr_tab_id=w1:t2
+herdr_pane_id=w1:p2
+--- mate-h pane
+$ export GOTMPDIR=/data/data/com.termux/files/usr/tmp/fm-mate-h/gotmp
+$ export COMPACT_ADVISER_DISABLE=1
+$ export FM_HOME='~/labs/herdr-mate'
+$ . '/data/data/com.termux/files/usr/tmp/fm-mate-h+89429a856ee2e98ab06618dc95ca838f390c593528219816eb4daa284e873e0e/lau
+nch.s1798369106.18421.24936.sh'
+AGENT-STARTED GOTMPDIR=/data/data/com.termux/files/usr/tmp/fm-mate-h/gotmp cwd=~/labs/herdr-mate script_ok=1
+--- scout-h meta
+window=fm-lab-phone:w2:p2
+worktree=~/.treehouse/demo-a42239/1/demo
+kind=scout
+tasktmp=/data/data/com.termux/files/usr/tmp/fm-scout-h
+herdr_session=fm-lab-phone
+herdr_workspace_id=w2
+herdr_tab_id=w2:t2
+herdr_pane_id=w2:p2
+--- scout-h pane
+$ export GOTMPDIR=/data/data/com.termux/files/usr/tmp/fm-scout-h/gotmp
+$ export COMPACT_ADVISER_DISABLE=1
+$ export FM_TASK_ID=scout-h
+$ export FM_HOME='~/labs/herdr'
+$ . '/data/data/com.termux/files/usr/tmp/fm-scout-h+89429a856ee2e98ab06618dc95ca838f390c593528219816eb4daa284e873e0e/la
+unch.s1798369109.19778.27808.sh'
+AGENT-STARTED GOTMPDIR=/data/data/com.termux/files/usr/tmp/fm-scout-h/gotmp cwd=~/.treehouse/demo-a42239/1/de
+mo script_ok=1
+--- temp paths
+drwx------ 3 phone phone 4096 Dec 27 10:58 /data/data/com.termux/files/usr/tmp/fm-mate-h
+drwx------ 2 phone phone 4096 Dec 27 10:58 /data/data/com.termux/files/usr/tmp/fm-mate-h+89429a856ee2e98ab06618dc95ca838f390c593528219816eb4daa284e873e0e
+drwx------ 3 phone phone 4096 Dec 27 10:58 /data/data/com.termux/files/usr/tmp/fm-scout-h
+drwx------ 2 phone phone 4096 Dec 27 10:58 /data/data/com.termux/files/usr/tmp/fm-scout-h+89429a856ee2e98ab06618dc95ca838f390c593528219816eb4daa284e873e0e
+drwx------ 2 phone phone 4096 Dec 27 10:58 ~/.cache/firstmate/tmp/firstmate-herdr-presentation-1655
+##### teardown of both tasks + lab session
+warning: lsof is unavailable; cannot resolve a process-group fallback for herdr task scout-h
+🌳 Worktree returned to pool.
+teardown scout-h complete (window fm-lab-phone:w2:p2, worktree ~/.treehouse/demo-a42239/1/demo)
+Backlog: scout-h just finished (this home keeps no markdown backlog at ~/labs/herdr/data/backlog.md). Update ~/labs/herdr/data/backlog.md - move scout-h to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown mate-h complete (window fm-lab-phone:w1:p2, worktree ~/labs/herdr-mate)
+--- remaining
+ls: cannot access '/data/data/com.termux/files/usr/tmp/fm-mate-h*': No such file or directory
+ls: cannot access '/data/data/com.termux/files/usr/tmp/fm-scout-h*': No such file or directory
+lab teardown exit=0
