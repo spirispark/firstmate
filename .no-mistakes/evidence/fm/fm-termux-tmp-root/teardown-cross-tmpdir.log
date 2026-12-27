@@ -1,0 +1,7 @@
+## teardown with a different TMPDIR
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown phone-mate-sim complete (window firstmate:fm-phone-mate-sim, worktree /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-sim)
+rc=0
+-- remaining under base:
+fm-phone-mate-sim+otherhometoken

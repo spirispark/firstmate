@@ -1,0 +1,50 @@
+zsh: locking failed for ~/.zsh_history: operation not permitted: reading anyway
+mate-sim main
+❯ export GOTMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/ptmp/fm-phone-mate-sim/gotmp
+mate-sim main
+❯ export COMPACT_ADVISER_DISABLE=1
+mate-sim main
+❯ export FM_HOME='/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-sim'
+mate-sim main
+❯ . '/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/ptmp/fm-phone-mate-sim+4e1dfe923646f455c5b3c6513913b908f2ae9f967aa0c82f7eecf9b917f949d7/launch.s1798329660.97269.28808.sh'
+claude: FM_TASK_INBOX is set, so this is a worker, but /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-sim is not a worker copy; refusing to start the agent unjailed
+mate-sim main
+❯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

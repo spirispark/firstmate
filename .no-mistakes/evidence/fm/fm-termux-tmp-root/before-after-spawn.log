@@ -1,0 +1,6 @@
+## BEFORE (base ed7ea46a): /tmp/fm-<id> cannot be created (sandbox denies it)
+error: task temp root /tmp/fm-phone-mate-base already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+ls: /tmp/fm-phone-mate-base does not exist
+
+## AFTER (81b0adcd, disposable copy with system root pointed at /nonexistent-tmp to simulate a no-/tmp host; TMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/ptmp)
+spawned phone-mate-sim harness=claude kind=secondmate mode=secondmate yolo=off window=firstmate:fm-phone-mate-sim worktree=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-sim

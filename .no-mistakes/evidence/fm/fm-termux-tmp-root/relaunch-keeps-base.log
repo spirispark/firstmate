@@ -1,0 +1,24 @@
+pane command: bash
+## relaunch with TMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/other
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+spawned m-re harness=claude kind=secondmate mode=secondmate yolo=off window=firstmate:fm-m-re worktree=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-re
+relaunch rc=0
+tasktmp=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/ptmp/fm-m-re
+-- recorded base:
+fm-m-re
+fm-m-re+4e1dfe923646f455c5b3c6513913b908f2ae9f967aa0c82f7eecf9b917f949d7
+git-config.s1798329769.28487.15811.sh
+git-config.s1798329802.43976.26546.sh
+launch.s1798329769.28487.15811.sh
+launch.s1798329802.43976.26546.sh
+-- new TMPDIR:
+bash-3.2$ export GOTMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/ptmp/fm-m-re/gotmp
+bash-3.2$ export COMPACT_ADVISER_DISABLE=1
+bash-3.2$ export FM_HOME='/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-re'
+bash-3.2$ . '/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/ptmp/fm-m-re+4e1dfe923646f455c5b3c6513913b908f2ae9f967aa0c82f7eecf9b917f949d7/launch.s1798329802.43976.26546.sh'
+claude: FM_TASK_INBOX is set, so this is a worker, but /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-re is not a worker copy; refusing to start the agent unjailed
+bash-3.2$ 
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown m-re complete (window firstmate:fm-m-re, worktree /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-re)
+-- after teardown:
+none

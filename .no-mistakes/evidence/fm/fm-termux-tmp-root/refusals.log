@@ -1,0 +1,11 @@
+## planted world-writable task temp root
+error: task temp root /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/ptmp/fm-m-no already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+rc=1
+## no usable temp directory anywhere (no /tmp, TMPDIR missing on disk, HOME read-only)
+mktemp: mkdtemp failed on /fm-secondmate-registry.66AEqU: Operation not permitted
+error: could not create secondmate registry validation state
+rc=1
+ls: /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/probe-no.txt: No such file or directory
+ls: /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/lab-sim/state/m-no.meta: No such file or directory
+## unmodified change on this host (real /tmp): base it resolves
+/tmp

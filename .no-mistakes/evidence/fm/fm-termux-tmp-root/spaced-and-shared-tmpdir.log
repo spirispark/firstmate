@@ -1,0 +1,42 @@
+## spaced TMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/tmp dir $x;y (drwx------)
+spawned m-spaced harness=sh kind=secondmate mode=secondmate yolo=off window=firstmate:fm-m-spaced worktree=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-spaced
+rc=0
+tasktmp=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/tmp dir $x;y/fm-m-spaced
+GOTMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/tmp dir $x;y/fm-m-spaced/gotmp
+gotmp-exists
+zsh: locking failed for ~/.zsh_history: operation not permitted: reading anyway
+mate-spaced main 
+❯ export GOTMPDIR='/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/tmp dir $x;y/fm-m-spaced/gotmp'
+mate-spaced main 
+❯ export COMPACT_ADVISER_DISABLE=1
+mate-spaced main 
+❯ export FM_HOME='/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-spaced'
+mate-spaced main 
+❯ . '/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/tmp dir $x;y/fm-m-spaced+4e1dfe923646f455c5b3c6513913b908f2ae9f967aa0c82f7eecf9b917f949d7/launch.s1798329741.21770.12450.sh'
+mate-spaced main 
+❯ 
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown m-spaced complete (window firstmate:fm-m-spaced, worktree /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-spaced)
+-- left:
+## shared TMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/shared (drwxrwxrwx)
+spawned m-shared harness=sh kind=secondmate mode=secondmate yolo=off window=firstmate:fm-m-shared worktree=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-shared
+rc=0
+tasktmp=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/fakehome/.cache/firstmate/tmp/fm-m-shared
+GOTMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/fakehome/.cache/firstmate/tmp/fm-m-shared/gotmp
+gotmp-exists
+zsh: locking failed for ~/.zsh_history: operation not permitted: reading anyway
+mate-shared main 
+❯ export GOTMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/fakehome/.cache/firstmate/tmp/fm-m-shared/gotmp
+mate-shared main 
+❯ export COMPACT_ADVISER_DISABLE=1
+mate-shared main 
+❯ export FM_HOME='/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-shared'
+mate-shared main 
+❯ . '/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/fakehome/.cache/firstmate/tmp/fm-m-shared+4e1dfe923646f455c5b3c6513913b908f2ae9f967aa0c82f7eecf9b917f949d7/launch.s1798329753.24783.28818.sh'
+mate-shared main 
+❯ 
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown m-shared complete (window firstmate:fm-m-shared, worktree /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/tt.pfrJA2/mate-shared)
+-- left:
