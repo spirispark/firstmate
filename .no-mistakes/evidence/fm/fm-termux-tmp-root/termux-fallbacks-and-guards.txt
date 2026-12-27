@@ -1,0 +1,47 @@
+Harness CLI is a stand-in shell script passed as a raw launch command; fm-home-seed/fm-spawn/fm-teardown, git and tmux are real.
+env: Termux aarch64 container, c.sh
+=== A. scrubbed environment (no TMPDIR), as the remote transport starts a phone mate
+$ TMPDIR=UNSET fm-spawn.sh scrub <mate-home> --secondmate
+fm-config-inherit: error: cannot resolve the primary role firstmate-role at /data/data/com.termux/files/home/scrub-primary/config/firstmate-role
+warning: secondmate scrub inheritance failed for /data/data/com.termux/files/home/scrub-mate
+spawned scrub harness=standin-agent kind=secondmate mode=secondmate yolo=off window=firstmate:fm-scrub worktree=/data/data/com.termux/files/home/scrub-mate
+spawn rc=0
+STAND-IN AGENT STARTED
+GOTMPDIR=/data/data/com.termux/files/home/.cache/firstmate/tmp/fm-scrub/gotmp
+cwd=/data/data/com.termux/files/home/scrub-mate
+tasktmp=/data/data/com.termux/files/home/.cache/firstmate/tmp/fm-scrub
+drwx------ 4 system system 4096 Dec 27 15:39 /data/data/com.termux/files/home/.cache/firstmate/tmp
+drwx------ 3 system system 4096 Dec 27 15:39 /data/data/com.termux/files/home/.cache/firstmate/tmp/fm-scrub
+drwx------ 2 system system 4096 Dec 27 15:39 /data/data/com.termux/files/home/.cache/firstmate/tmp/fm-scrub+eb03864d89dc7d2bcb0341cc37b3624423c79398e453ca3878bd018f327b71a7
+=== B. world-writable non-sticky TMPDIR must be refused
+$ TMPDIR=/data/data/com.termux/files/home/shared fm-spawn.sh shared <mate-home> --secondmate
+spawned shared harness=standin-agent kind=secondmate mode=secondmate yolo=off window=firstmate:fm-shared worktree=/data/data/com.termux/files/home/shared-mate
+spawn rc=0
+STAND-IN AGENT STARTED
+GOTMPDIR=/data/data/com.termux/files/home/.cache/firstmate/tmp/fm-shared/gotmp
+cwd=/data/data/com.termux/files/home/shared-mate
+tasktmp=/data/data/com.termux/files/home/.cache/firstmate/tmp/fm-shared
+entries in shared dir: []
+=== C. relative TMPDIR
+$ TMPDIR=./reltmp fm-spawn.sh rel <mate-home> --secondmate
+spawned rel harness=standin-agent kind=secondmate mode=secondmate yolo=off window=firstmate:fm-rel worktree=/data/data/com.termux/files/home/rel-mate
+spawn rc=0
+STAND-IN AGENT STARTED
+GOTMPDIR=/data/data/com.termux/files/home/reltmp/fm-rel/gotmp
+cwd=/data/data/com.termux/files/home/rel-mate
+tasktmp=/data/data/com.termux/files/home/reltmp/fm-rel
+=== D. pre-planted symlink at the task temp root
+$ TMPDIR=/data/data/com.termux/files/usr/tmp fm-spawn.sh plant <mate-home> --secondmate
+error: task temp root /data/data/com.termux/files/usr/tmp/fm-plant already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+spawn rc=1
+(agent never started)
+victim contents: []
+=== E. no usable directory anywhere (TMPDIR missing, HOME cache blocked by a file)
+mktemp: failed to create directory via template ‘/fm-secondmate-registry.XXXXXX’: Permission denied
+error: could not create secondmate registry validation state
+spawn rc=1
+=== F. Herdr presentation lock namespace (real backend function), no /tmp
+old: /tmp/firstmate-herdr-presentation-1000
+mkdir: cannot create directory ‘/tmp/firstmate-herdr-presentation-1000’: No such file or directory
+new: /data/data/com.termux/files/home/.cache/firstmate/tmp/firstmate-herdr-presentation-1000
+   mkdir ok

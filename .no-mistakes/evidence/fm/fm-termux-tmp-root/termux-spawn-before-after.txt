@@ -1,0 +1,27 @@
+Harness CLI is a stand-in shell script passed as a raw launch command; fm-home-seed/fm-spawn/fm-teardown, git and tmux are real.
+env: Termux aarch64 container, a.sh
+--- [base commit] TMPDIR=/data/data/com.termux/files/usr/tmp; ls /tmp: ls: cannot access '/tmp': No such file or directory
+scaffolded: /data/data/com.termux/files/home/base-primary/data/phone-mate/brief.md (secondmate charter)
+home=/data/data/com.termux/files/home/base-mate
+$ fm-spawn.sh phone-mate /data/data/com.termux/files/home/base-mate --harness '<stand-in> run' --backend tmux --secondmate
+error: task temp root /tmp/fm-phone-mate already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+spawn rc=1
+(agent never started)
+--- [target commit] TMPDIR=/data/data/com.termux/files/usr/tmp; ls /tmp: ls: cannot access '/tmp': No such file or directory
+scaffolded: /data/data/com.termux/files/home/target-primary/data/phone-mate2/brief.md (secondmate charter)
+home=/data/data/com.termux/files/home/target-mate
+$ fm-spawn.sh phone-mate2 /data/data/com.termux/files/home/target-mate --harness '<stand-in> run' --backend tmux --secondmate
+spawned phone-mate2 harness=standin-agent kind=secondmate mode=secondmate yolo=off window=firstmate:fm-phone-mate2 worktree=/data/data/com.termux/files/home/target-mate
+spawn rc=0
+STAND-IN AGENT STARTED
+GOTMPDIR=/data/data/com.termux/files/usr/tmp/fm-phone-mate2/gotmp
+cwd=/data/data/com.termux/files/home/target-mate
+window=firstmate:fm-phone-mate2
+kind=secondmate
+tasktmp=/data/data/com.termux/files/usr/tmp/fm-phone-mate2
+--- temp tree
+drwx------ 3 system system 4096 Dec 27 15:39 /data/data/com.termux/files/usr/tmp/fm-phone-mate2
+drwx------ 2 system system 4096 Dec 27 15:39 /data/data/com.termux/files/usr/tmp/fm-phone-mate2+036b705c964c825f95cf4f18656c893fb4a2f4805437f6c84960b43ff4245865
+total 8
+-rw------- 1 system system  155 Dec 27 15:39 git-config.s1798385965.2216.32532.sh
+-rw------- 1 system system 1480 Dec 27 15:39 launch.s1798385965.2216.32532.sh

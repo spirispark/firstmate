@@ -1,0 +1,40 @@
+Harness CLI is a stand-in shell script passed as a raw launch command; fm-home-seed/fm-spawn/fm-teardown, git and tmux are real.
+env: Termux aarch64 container, e.sh
+=== relaunch: agent exited, pane kept; TMPDIR changed to another private dir before relaunch
+spawned relaunch harness=standin-agent kind=secondmate mode=secondmate yolo=off window=firstmate:fm-relaunch worktree=/data/data/com.termux/files/home/relaunch-mate
+tasktmp=/data/data/com.termux/files/usr/tmp/fm-relaunch
+$ TMPDIR=/data/data/com.termux/files/home/othertmp fm-spawn.sh relaunch --relaunch
+spawned relaunch harness=standin-agent kind=secondmate mode=secondmate yolo=off window=firstmate:fm-relaunch worktree=/data/data/com.termux/files/home/relaunch-mate
+STAND-IN AGENT STARTED
+GOTMPDIR=/data/data/com.termux/files/usr/tmp/fm-relaunch/gotmp
+cwd=/data/data/com.termux/files/home/relaunch-mate
+tasktmp=/data/data/com.termux/files/usr/tmp/fm-relaunch
+othertmp entries: []
+/data/data/com.termux/files/usr/tmp/fm-relaunch
+/data/data/com.termux/files/usr/tmp/fm-relaunch+76143df069dbc92b0c08c8491f95dc61daba3daf3bd151b031f7bac8accbf359
+git-config.s1798386005.8091.24667.sh
+git-config.s1798386014.9106.12250.sh
+launch.s1798386005.8091.24667.sh
+launch.s1798386014.9106.12250.sh
+teardown relaunch complete (window firstmate:fm-relaunch, worktree /data/data/com.termux/files/home/relaunch-mate)
+ls: cannot access '/data/data/com.termux/files/usr/tmp/fm-relaunch*': No such file or directory
+env: Termux aarch64 container, f.sh rotmp
+=== rotmp: drwxr-xr-x 2 root root 4096 Dec 27 15:40 /tmp   TMPDIR=/data/data/com.termux/files/usr/tmp
+spawned rotmp harness=standin-agent kind=secondmate mode=secondmate yolo=off window=firstmate:fm-rotmp worktree=/data/data/com.termux/files/home/rotmp-mate
+tasktmp=/data/data/com.termux/files/usr/tmp/fm-rotmp
+STAND-IN AGENT STARTED
+GOTMPDIR=/data/data/com.termux/files/usr/tmp/fm-rotmp/gotmp
+cwd=/data/data/com.termux/files/home/rotmp-mate
+teardown rotmp complete (window firstmate:fm-rotmp, worktree /data/data/com.termux/files/home/rotmp-mate)
+ls: cannot access '/tmp/fm-rotmp*': No such file or directory
+ls: cannot access '/data/data/com.termux/files/usr/tmp/fm-rotmp*': No such file or directory
+env: Termux aarch64 container, f.sh goodtmp
+=== goodtmp: drwxrwxrwt 2 root root 4096 Dec 27 15:40 /tmp   TMPDIR=/data/data/com.termux/files/usr/tmp
+spawned goodtmp harness=standin-agent kind=secondmate mode=secondmate yolo=off window=firstmate:fm-goodtmp worktree=/data/data/com.termux/files/home/goodtmp-mate
+tasktmp=/tmp/fm-goodtmp
+STAND-IN AGENT STARTED
+GOTMPDIR=/tmp/fm-goodtmp/gotmp
+cwd=/data/data/com.termux/files/home/goodtmp-mate
+teardown goodtmp complete (window firstmate:fm-goodtmp, worktree /data/data/com.termux/files/home/goodtmp-mate)
+ls: cannot access '/tmp/fm-goodtmp*': No such file or directory
+ls: cannot access '/data/data/com.termux/files/usr/tmp/fm-goodtmp*': No such file or directory
