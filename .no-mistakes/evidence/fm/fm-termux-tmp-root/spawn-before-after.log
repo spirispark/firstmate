@@ -1,0 +1,66 @@
+Lab: /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB
+prod-termux = target commit with only fm_task_tmp_system_root() pointed at a nonexistent directory (a host without /tmp):
+47c47
+<   printf '%s' '/tmp'
+---
+>   printf '%s' '/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/no-such-tmp'
+
+### base second-mate spawn (TMPDIR=<prefix>/tmp)
+error: task temp root /tmp/fm-phone-mate already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+spawn-exit=1
+
+### termux second-mate spawn (TMPDIR=<prefix>/tmp)
+spawned phone-mate harness=claude kind=secondmate mode=secondmate yolo=off window=primary:fm-phone-mate worktree=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/mate-termux
+spawn-exit=0
+
+### pane after termux spawn (machine claude shim refuses outside a worker copy)
+zsh: locking failed for ~/.zsh_history: operation not permitted: reading anyway
+mate-termux main
+❯ export GOTMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/prefix/tmp/fm-phone-mate/gotmp
+mate-termux main
+❯ export COMPACT_ADVISER_DISABLE=1
+mate-termux main
+❯ export FM_HOME='/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/mate-termux'
+mate-termux main
+❯ . '/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/prefix/tmp/fm-phone-mate+d0e47d4e9d656df98c954941503b5ac063481366888d307a8149d78a4ff873c4/launch.s1798402143.89051.15043.sh'
+
+claude: FM_TASK_INBOX is set, so this is a worker, but /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/mate-termux is not a worker copy; refusing to start the agent unjailed
+mate-termux main
+❯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,15 @@
+### teardown
+teardown phone-mate complete (window primary:fm-phone-mate, worktree /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/mate-termux)
+exit=0
+### td-home-scrub
+teardown phone-mate complete (window primary:fm-phone-mate, worktree /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/mate-scrub)
+exit=0
+### td-home-claude
+teardown phone-mate complete (window primary:fm-phone-mate, worktree {run-worktree}/.lab-mate)
+exit=0
+after teardown, TMPDIR base entries: 
+per-user base entries: 
+
+### relaunch attempt
+error: task phone-mate's endpoint reads 'ambiguous'; a relaunch requires a positively agent-free endpoint (stop the agent first with bin/fm-control.sh phone-mate exit)
+exit=1

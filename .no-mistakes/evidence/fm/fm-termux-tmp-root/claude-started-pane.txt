@@ -1,0 +1,18 @@
+zsh: locking failed for ~/.zsh_history: operation not permitted: reading anyway
+.lab-mate main
+❯ export GOTMPDIR=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/prefix/tmp/fm-phone-mate/gotmp
+.lab-mate main
+❯ export COMPACT_ADVISER_DISABLE=1
+.lab-mate main
+❯ export FM_HOME='{run-worktree}/.lab-mate'
+.lab-mate main
+❯ . '/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/prefix/tmp/fm-phone-mate+e7833f023897bf49c1b090f7f71fdcfd68538620eda861e0545111aa74dbe481/launch.s1798402609.14243.25003.sh'
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  WARNING: Claude Code running in Bypass Permissions mode
+  In Bypass Permissions mode, Claude Code will not ask for your approval before running potentially dangerous commands.
+  This mode should only be used in a sandboxed container/VM that has restricted internet access and can easily be restored if damaged.
+  By proceeding, you accept all responsibility for actions taken while running in Bypass Permissions mode.
+  https://code.claude.com/docs/en/security
+  ❯ No, exit
+    Yes, I accept
+  enter to confirm · esc to cancel

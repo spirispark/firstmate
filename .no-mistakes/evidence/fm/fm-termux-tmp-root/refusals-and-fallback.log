@@ -1,0 +1,12 @@
+### planted group-writable task root, env -i HOME only
+fm-config-inherit: error: cannot resolve the primary role firstmate-role at /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/home-scrub/config/firstmate-role
+warning: secondmate phone-mate inheritance failed for /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/mate-scrub
+error: task temp root /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/user/.cache/firstmate/tmp/fm-phone-mate already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+spawn-exit=1
+
+### env -i HOME + TMPDIR=0777 non-sticky shared dir -> private per-user base
+spawned phone-mate harness=claude kind=secondmate mode=secondmate yolo=off window=primary:fm-phone-mate worktree=/private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/mate-scrub
+spawn-exit=0
+
+### task temp root cannot be created (mkdir fault injected)
+error: could not create the task temp root /private/var/folders/9k/s0xq35rx0fq5p5trp7vc16wh0000gn/T/fm-lab.s8WSNB/prefix/tmp/fm-phone-mate; refusing to stage the launch command there; check the parent directory's permissions and the free space on its filesystem, then retry
